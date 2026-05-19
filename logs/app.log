@@ -1,0 +1,357 @@
+2026-05-17T23:20:40.369261+0530 | INFO | ingestion.document_loader:load_file:47 | Loading file: sample_research.txt (type=.txt)
+2026-05-17T23:20:40.381840+0530 | SUCCESS | ingestion.document_loader:load_file:56 |   Loaded 1 page(s) from sample_research.txt
+2026-05-17T23:20:40.385566+0530 | INFO | ingestion.document_loader:load_directory:78 | Total documents loaded from directory: 1
+2026-05-17T23:20:40.386569+0530 | INFO | __main__:split_documents:109 | Split 1 docs → 2 chunks
+2026-05-17T23:20:40.386569+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:20:50.505587+0530 | INFO | __main__:build_vector_store:54 | Upserting 2 chunks → Chroma at ./data/chroma_db
+2026-05-17T23:20:52.241343+0530 | SUCCESS | __main__:build_vector_store:61 | Chroma index built: 2 vectors
+2026-05-17T23:20:52.241343+0530 | INFO | __main__:build_knowledge_graph:72 | Building Neo4j Knowledge Graph...
+2026-05-17T23:21:22.052849+0530 | WARNING | __main__:build_knowledge_graph:99 | Neo4j not available (Could not use APOC procedures. Please ensure the APOC plugin is installed in Neo4j and that 'apoc.meta.data()' is allowed in Neo4j configuration ) — running in vector-only mode
+2026-05-17T23:21:22.053937+0530 | SUCCESS | __main__:run_ingestion:138 | ✅ Ingestion complete
+2026-05-17T23:23:04.963229+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:23:04.986275+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:23:04.986275+0530 | INFO | graph.workflow:run_query:171 | Running query: 'What entities are related to AI?' | session=42451179
+2026-05-17T23:23:05.061746+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='What entities are related to AI?'
+2026-05-17T23:23:05.063257+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:23:11.175885+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='What are the major entities, organizations, and concepts associated with Artificial Intelligence?' | variants=['What are the key fields, applications, and technologies that are part of or influenced by Artificial Intelligence?', 'Which prominent organizations, research institutions, and individuals are leading advancements in Artificial Intelligence?', 'What are the foundational concepts, sub-disciplines, and ethical considerations within Artificial Intelligence?']
+2026-05-17T23:23:11.177885+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='What are the major entities, organizations, and concepts ass'
+2026-05-17T23:23:11.178883+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'What are the major entities, organizations, and concepts associated with Artific'
+2026-05-17T23:23:11.178883+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:27:13.770826+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:27:13.798267+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:27:13.799267+0530 | INFO | graph.workflow:run_query:171 | Running query: 'Summarize the main topics' | session=f4feae8d
+2026-05-17T23:27:13.808309+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='Summarize the main topics'
+2026-05-17T23:27:13.808309+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:27:31.736550+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='Summarize the main topics' | variants=['Overview of key themes and subjects', 'Summary of important concepts and ideas']
+2026-05-17T23:27:31.738564+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Summarize the main topics'
+2026-05-17T23:27:31.740493+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Summarize the main topics'
+2026-05-17T23:27:31.741495+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:31:24.772592+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:31:24.793718+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:31:24.794652+0530 | INFO | graph.workflow:run_query:171 | Running query: 'Summarize the main topics' | session=1e2fa34a
+2026-05-17T23:31:24.801743+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='Summarize the main topics'
+2026-05-17T23:31:24.802720+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:31:35.993334+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='Define 'main topics' and describe common methods for their identification and summarization.' | variants=['Methodologies and best practices for extracting key themes from diverse content types.', 'Computational approaches and algorithms for automated main topic extraction and text summarization.', 'The conceptual role of main topics in information organization, knowledge representation, and document analysis.']
+2026-05-17T23:31:35.994348+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Define 'main topics' and describe common methods for their i'
+2026-05-17T23:31:35.995711+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:31:35.995711+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:31:36.031742+0530 | ERROR | retrieval.hybrid_retriever:vector_search:43 | Vector search failed: Could not import sentence_transformers python package. Please install it with `pip install sentence-transformers`.
+2026-05-17T23:31:37.495229+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:31:37.517580+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): Could not import sentence_transformers python package. Please install it with `pip install sentence-transformers`.
+2026-05-17T23:31:37.518093+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 0 vector + 0 graph → 0 merged
+2026-05-17T23:31:37.519109+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=0, graph=0, merged+deduped=0
+2026-05-17T23:31:37.521105+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:31:37.521105+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:31:37.523106+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=0
+2026-05-17T23:31:37.524221+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=0 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.525241+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.525241+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:31:37.526233+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.526564+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.527074+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:31:37.722185+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:31:37.724180+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:31:37.724180+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:31:37.725357+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=1
+2026-05-17T23:31:37.727298+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.728037+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.728037+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:31:37.729069+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.729671+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.730185+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:31:37.731205+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:31:37.732053+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:31:37.732053+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:31:37.733304+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=2
+2026-05-17T23:31:37.736473+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.736988+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.736988+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:31:37.738001+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=3 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.738001+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.739324+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:31:37.739324+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:31:37.741337+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:31:37.741337+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:31:37.743059+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=3
+2026-05-17T23:31:37.745098+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=3 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.745098+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:31:37.746110+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:31:37.746693+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=4 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:31:37.746693+0530 | INFO | graph.supervisor:supervisor_router:98 | [Supervisor] Max iterations reached → synthesizer
+2026-05-17T23:31:37.747705+0530 | INFO | agents.synthesizer:synthesizer_node:94 | [Synthesizer] Generating final answer | iter=4
+2026-05-17T23:31:37.748706+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-pro-preview-05-06 | temp=0.1
+2026-05-17T23:31:39.972009+0530 | ERROR | agents.synthesizer:synthesizer_node:114 | [Synthesizer] LLM call failed: Error calling model 'gemini-2.5-pro-preview-05-06' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-2.5-pro-preview-05-06 is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-05-17T23:35:31.602960+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:35:31.623598+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:35:31.624111+0530 | INFO | graph.workflow:run_query:171 | Running query: 'Summarize the main topics' | session=7315322b
+2026-05-17T23:35:31.631646+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='Summarize the main topics'
+2026-05-17T23:35:31.631646+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:35:43.190440+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='Define 'main topics' and describe common methods for their identification and summarization.' | variants=['Methodologies and best practices for extracting key themes from diverse content types.', 'Computational approaches and algorithms for automated main topic extraction and text summarization.', 'The conceptual role of main topics in information organization, knowledge representation, and document analysis.']
+2026-05-17T23:35:43.192093+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Define 'main topics' and describe common methods for their i'
+2026-05-17T23:35:43.192801+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:35:43.193815+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:35:43.217819+0530 | ERROR | retrieval.hybrid_retriever:vector_search:43 | Vector search failed: Could not import sentence_transformers python package. Please install it with `pip install sentence-transformers`.
+2026-05-17T23:35:44.445882+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:35:44.480923+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): Could not import sentence_transformers python package. Please install it with `pip install sentence-transformers`.
+2026-05-17T23:35:44.482966+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 0 vector + 0 graph → 0 merged
+2026-05-17T23:35:44.483632+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=0, graph=0, merged+deduped=0
+2026-05-17T23:35:44.487727+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:35:44.488202+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:35:44.489731+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=0
+2026-05-17T23:35:44.494211+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=0 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.494770+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.495493+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:35:44.496047+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.496625+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.498300+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:35:44.521067+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:35:44.523595+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:35:44.523595+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:35:44.524590+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=1
+2026-05-17T23:35:44.528435+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.528435+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.528435+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:35:44.529446+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.529446+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.530447+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:35:44.531443+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:35:44.532952+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:35:44.532952+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:35:44.533961+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=2
+2026-05-17T23:35:44.535475+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.535475+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.536478+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:35:44.536478+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=3 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.537473+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.538476+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:35:44.539474+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:35:44.540476+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:35:44.541480+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:35:44.542198+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=3
+2026-05-17T23:35:44.544730+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=3 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.544730+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:35:44.544730+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:35:44.545729+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=4 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:35:44.545729+0530 | INFO | graph.supervisor:supervisor_router:98 | [Supervisor] Max iterations reached → synthesizer
+2026-05-17T23:35:44.547733+0530 | INFO | agents.synthesizer:synthesizer_node:94 | [Synthesizer] Generating final answer | iter=4
+2026-05-17T23:35:44.547733+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-1.5-pro | temp=0.1
+2026-05-17T23:35:46.451827+0530 | ERROR | agents.synthesizer:synthesizer_node:114 | [Synthesizer] LLM call failed: Error calling model 'gemini-1.5-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-05-17T23:37:35.696032+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:37:35.726142+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:37:35.727144+0530 | INFO | graph.workflow:run_query:171 | Running query: 'Summarize the main topics' | session=0e365668
+2026-05-17T23:37:35.734669+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='Summarize the main topics'
+2026-05-17T23:37:35.735669+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:37:53.522735+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='Summarize the main topics' | variants=['Overview of key themes and subjects', 'Summary of important concepts and ideas']
+2026-05-17T23:37:53.524738+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Summarize the main topics'
+2026-05-17T23:37:53.526249+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Summarize the main topics'
+2026-05-17T23:37:53.526249+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:37:53.548472+0530 | ERROR | retrieval.hybrid_retriever:vector_search:43 | Vector search failed: Could not import sentence_transformers python package. Please install it with `pip install sentence-transformers`.
+2026-05-17T23:37:54.822788+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:37:54.843825+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): Could not import sentence_transformers python package. Please install it with `pip install sentence-transformers`.
+2026-05-17T23:37:54.844847+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 0 vector + 0 graph → 0 merged
+2026-05-17T23:37:54.844847+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=0, graph=0, merged+deduped=0
+2026-05-17T23:37:54.847550+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Summarize the main topics'
+2026-05-17T23:37:54.848367+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:37:54.849949+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=0
+2026-05-17T23:37:54.850947+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=0 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.851947+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.851947+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:37:54.852944+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.853946+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.854948+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Summarize the main topics'
+2026-05-17T23:37:54.887800+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:37:54.890321+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Summarize the main topics'
+2026-05-17T23:37:54.890321+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:37:54.891321+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=1
+2026-05-17T23:37:54.893847+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.893847+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.894846+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:37:54.895678+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.896694+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.896694+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Summarize the main topics'
+2026-05-17T23:37:54.898203+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:37:54.900219+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Summarize the main topics'
+2026-05-17T23:37:54.901219+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:37:54.902428+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=2
+2026-05-17T23:37:54.904719+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.905730+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.905730+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:37:54.905730+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=3 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.906732+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.907734+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Summarize the main topics'
+2026-05-17T23:37:54.907734+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:37:54.910261+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 0 docs for query: 'Summarize the main topics'
+2026-05-17T23:37:54.910916+0530 | WARNING | agents.context_optimizer:context_optimizer_node:94 | [ContextOptimizer] No documents to optimize
+2026-05-17T23:37:54.912932+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=3
+2026-05-17T23:37:54.914715+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=3 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.915731+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:37:54.915731+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:37:54.916333+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=4 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:37:54.916847+0530 | INFO | graph.supervisor:supervisor_router:98 | [Supervisor] Max iterations reached → synthesizer
+2026-05-17T23:37:54.917858+0530 | INFO | agents.synthesizer:synthesizer_node:94 | [Synthesizer] Generating final answer | iter=4
+2026-05-17T23:37:54.918862+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.1
+2026-05-17T23:37:59.284774+0530 | INFO | agents.synthesizer:synthesizer_node:125 | [Synthesizer] Done | confidence=1.00 | len=139
+2026-05-17T23:39:42.203312+0530 | INFO | ingestion.document_loader:load_file:47 | Loading file: tmpqx7lqssu.pdf (type=.pdf)
+2026-05-17T23:39:46.847239+0530 | SUCCESS | ingestion.document_loader:load_file:56 |   Loaded 36 page(s) from tmpqx7lqssu.pdf
+2026-05-17T23:39:46.853275+0530 | INFO | ingestion.pipeline:split_documents:109 | Split 36 docs → 157 chunks
+2026-05-17T23:39:46.853275+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:40:25.186435+0530 | INFO | ingestion.document_loader:load_file:47 | Loading file: tmphle7tbw_.pdf (type=.pdf)
+2026-05-17T23:40:27.788023+0530 | SUCCESS | ingestion.document_loader:load_file:56 |   Loaded 36 page(s) from tmphle7tbw_.pdf
+2026-05-17T23:40:27.794351+0530 | INFO | ingestion.pipeline:split_documents:109 | Split 36 docs → 157 chunks
+2026-05-17T23:40:27.795386+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:42:35.591834+0530 | INFO | ingestion.document_loader:load_file:47 | Loading file: tmpdxypybgd.pdf (type=.pdf)
+2026-05-17T23:42:38.786365+0530 | SUCCESS | ingestion.document_loader:load_file:56 |   Loaded 36 page(s) from tmpdxypybgd.pdf
+2026-05-17T23:42:38.792060+0530 | INFO | ingestion.pipeline:split_documents:109 | Split 36 docs → 157 chunks
+2026-05-17T23:42:38.793156+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:42:46.124885+0530 | INFO | ingestion.pipeline:build_vector_store:54 | Upserting 157 chunks → Chroma at ./data/chroma_db
+2026-05-17T23:42:52.637909+0530 | SUCCESS | ingestion.pipeline:build_vector_store:61 | Chroma index built: 159 vectors
+2026-05-17T23:42:52.639433+0530 | INFO | ingestion.pipeline:build_knowledge_graph:72 | Building Neo4j Knowledge Graph...
+2026-05-17T23:43:14.606606+0530 | WARNING | ingestion.pipeline:build_knowledge_graph:99 | Neo4j not available (Could not use APOC procedures. Please ensure the APOC plugin is installed in Neo4j and that 'apoc.meta.data()' is allowed in Neo4j configuration ) — running in vector-only mode
+2026-05-17T23:43:14.606606+0530 | SUCCESS | ingestion.pipeline:run_ingestion:138 | ✅ Ingestion complete
+2026-05-17T23:43:35.350767+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:43:35.372576+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:43:35.373279+0530 | INFO | graph.workflow:run_query:171 | Running query: 'Summarize the main topics' | session=41a0ce12
+2026-05-17T23:43:35.382500+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='Summarize the main topics'
+2026-05-17T23:43:35.382500+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:43:47.624296+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='Define 'main topics' and describe common methods for their identification and summarization.' | variants=['Methodologies and best practices for extracting key themes from diverse content types.', 'Computational approaches and algorithms for automated main topic extraction and text summarization.', 'The conceptual role of main topics in information organization, knowledge representation, and document analysis.']
+2026-05-17T23:43:47.626307+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Define 'main topics' and describe common methods for their i'
+2026-05-17T23:43:47.627371+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:43:47.717711+0530 | DEBUG | retrieval.hybrid_retriever:vector_search:40 | Vector search: 5 results
+2026-05-17T23:44:11.331010+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): The specified vector index name does not exist. Make sure to check if you spelled it correctly
+2026-05-17T23:44:11.332025+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 5 vector + 0 graph → 5 merged
+2026-05-17T23:44:11.332025+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=5, graph=0, merged+deduped=5
+2026-05-17T23:44:11.334337+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 5 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:44:11.334337+0530 | DEBUG | agents.context_optimizer:_deduplicate:59 | [ContextOptimizer] Dedup: 5 → 5 docs
+2026-05-17T23:44:20.483462+0530 | INFO | agents.context_optimizer:context_optimizer_node:121 | [ContextOptimizer] Optimized context: 3425 chars (from 3733 raw)
+2026-05-17T23:44:20.485779+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=0
+2026-05-17T23:44:26.405366+0530 | INFO | agents.critic:critic_node:132 | [Critic] Scores → faithfulness=1.00 | relevance=0.00 | completeness=0.00 | overall=0.00
+2026-05-17T23:44:26.408416+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=0 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:44:26.408416+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:44:26.408416+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:44:26.409411+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:44:26.409411+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:44:26.410410+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:44:26.427319+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:44:26.429362+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 5 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:44:26.430918+0530 | DEBUG | agents.context_optimizer:_deduplicate:59 | [ContextOptimizer] Dedup: 5 → 5 docs
+2026-05-17T23:45:03.371390+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash\nPlease retry in 39.066340329s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}
+2026-05-17T23:45:15.284115+0530 | INFO | agents.context_optimizer:context_optimizer_node:121 | [ContextOptimizer] Optimized context: 3839 chars (from 3733 raw)
+2026-05-17T23:45:15.285697+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=1
+2026-05-17T23:45:21.139240+0530 | INFO | agents.critic:critic_node:132 | [Critic] Scores → faithfulness=1.00 | relevance=0.00 | completeness=0.00 | overall=0.00
+2026-05-17T23:45:21.141781+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:45:21.141781+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:45:21.141781+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: web_fallback
+2026-05-17T23:45:21.142781+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=2 | overall=0.00 | needs_web=True | has_context=True
+2026-05-17T23:45:21.143759+0530 | INFO | graph.supervisor:supervisor_router:108 | [Supervisor] Web fallback triggered
+2026-05-17T23:45:21.144758+0530 | INFO | agents.web_fallback:web_fallback_node:32 | [WebFallback] Searching web for: 'Define 'main topics' and describe common methods for their identification and su'
+2026-05-17T23:45:21.145756+0530 | ERROR | agents.web_fallback:web_fallback_node:85 | [WebFallback] Tavily search failed: No API key provided. Please provide the api_key attribute or set the TAVILY_API_KEY environment variable.
+2026-05-17T23:45:21.147779+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 5 docs for query: 'Define 'main topics' and describe common methods for their i'
+2026-05-17T23:45:21.148782+0530 | DEBUG | agents.context_optimizer:_deduplicate:59 | [ContextOptimizer] Dedup: 5 → 5 docs
+2026-05-17T23:45:59.056056+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash\nPlease retry in 43.380176445s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '43s'}]}}
+2026-05-17T23:46:49.459002+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 52.971418801s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '52s'}]}}
+2026-05-17T23:46:49.459720+0530 | INFO | agents.context_optimizer:context_optimizer_node:121 | [ContextOptimizer] Optimized context: 3027 chars (from 3733 raw)
+2026-05-17T23:46:49.459720+0530 | ERROR | graph.workflow:run_query:185 | Workflow error: cannot schedule new futures after shutdown
+2026-05-17T23:48:23.551067+0530 | INFO | ingestion.document_loader:load_file:47 | Loading file: tmp1qt88h53.pdf (type=.pdf)
+2026-05-17T23:48:26.857900+0530 | SUCCESS | ingestion.document_loader:load_file:56 |   Loaded 36 page(s) from tmp1qt88h53.pdf
+2026-05-17T23:48:26.864428+0530 | INFO | ingestion.pipeline:split_documents:109 | Split 36 docs → 157 chunks
+2026-05-17T23:48:26.865469+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-17T23:48:33.810029+0530 | INFO | ingestion.pipeline:build_vector_store:54 | Upserting 157 chunks → Chroma at ./data/chroma_db
+2026-05-17T23:48:40.643727+0530 | SUCCESS | ingestion.pipeline:build_vector_store:61 | Chroma index built: 316 vectors
+2026-05-17T23:48:40.644726+0530 | INFO | ingestion.pipeline:build_knowledge_graph:72 | Building Neo4j Knowledge Graph...
+2026-05-17T23:49:02.639824+0530 | WARNING | ingestion.pipeline:build_knowledge_graph:99 | Neo4j not available (Could not use APOC procedures. Please ensure the APOC plugin is installed in Neo4j and that 'apoc.meta.data()' is allowed in Neo4j configuration ) — running in vector-only mode
+2026-05-17T23:49:02.639824+0530 | SUCCESS | ingestion.pipeline:run_ingestion:138 | ✅ Ingestion complete
+2026-05-17T23:49:47.416605+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-17T23:49:47.443841+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-17T23:49:47.444842+0530 | INFO | graph.workflow:run_query:171 | Running query: 'Summarize the main topics' | session=ff947266
+2026-05-17T23:49:47.456597+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='Summarize the main topics'
+2026-05-17T23:49:47.457171+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-17T23:50:25.862668+0530 | ERROR | agents.query_planner:query_planner_node:92 | [QueryPlanner] LLM call failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 16.554481567s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '16s'}]}}
+2026-05-17T23:50:25.865665+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Summarize the main topics'
+2026-05-17T23:50:25.866668+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Summarize the main topics'
+2026-05-17T23:50:25.953783+0530 | DEBUG | retrieval.hybrid_retriever:vector_search:40 | Vector search: 5 results
+2026-05-17T23:50:47.152467+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): The specified vector index name does not exist. Make sure to check if you spelled it correctly
+2026-05-17T23:50:47.152467+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 5 vector + 0 graph → 3 merged
+2026-05-17T23:50:47.153469+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=5, graph=0, merged+deduped=3
+2026-05-17T23:50:47.157976+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 3 docs for query: 'Summarize the main topics'
+2026-05-17T23:50:47.158988+0530 | DEBUG | agents.context_optimizer:_deduplicate:59 | [ContextOptimizer] Dedup: 3 → 3 docs
+2026-05-17T23:51:25.006423+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 17.411684392s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}}
+2026-05-18T11:55:01.089192+0530 | INFO | ingestion.document_loader:load_file:47 | Loading file: tmpm3t67v8v.pdf (type=.pdf)
+2026-05-18T11:55:05.860833+0530 | SUCCESS | ingestion.document_loader:load_file:56 |   Loaded 36 page(s) from tmpm3t67v8v.pdf
+2026-05-18T11:55:05.870682+0530 | INFO | ingestion.pipeline:split_documents:109 | Split 36 docs → 157 chunks
+2026-05-18T11:55:05.871680+0530 | INFO | utils.llm_factory:get_embeddings:48 | Loading sentence-transformers embeddings (all-MiniLM-L6-v2)...
+2026-05-18T11:55:16.275276+0530 | INFO | ingestion.pipeline:build_vector_store:54 | Upserting 157 chunks → Chroma at ./data/chroma_db
+2026-05-18T11:55:23.830726+0530 | SUCCESS | ingestion.pipeline:build_vector_store:61 | Chroma index built: 473 vectors
+2026-05-18T11:55:23.832236+0530 | INFO | ingestion.pipeline:build_knowledge_graph:72 | Building Neo4j Knowledge Graph...
+2026-05-18T11:55:47.302831+0530 | WARNING | ingestion.pipeline:build_knowledge_graph:99 | Neo4j not available (Could not use APOC procedures. Please ensure the APOC plugin is installed in Neo4j and that 'apoc.meta.data()' is allowed in Neo4j configuration ) — running in vector-only mode
+2026-05-18T11:55:47.302831+0530 | SUCCESS | ingestion.pipeline:run_ingestion:138 | ✅ Ingestion complete
+2026-05-18T11:56:19.520667+0530 | WARNING | graph.workflow:build_graph:106 | Postgres checkpointer failed: no pq wrapper available.
+Attempts made:
+- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'
+- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'
+- couldn't import psycopg 'python' implementation: libpq library not found — falling back to in-memory
+2026-05-18T11:56:19.792396+0530 | SUCCESS | graph.workflow:build_graph:113 | LangGraph workflow compiled successfully
+2026-05-18T11:56:19.793395+0530 | INFO | graph.workflow:run_query:171 | Running query: 'what is LLM' | session=703693e5
+2026-05-18T11:56:19.809576+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=0 query='what is LLM'
+2026-05-18T11:56:19.809576+0530 | DEBUG | utils.llm_factory:get_llm:31 | Creating LLM: gemini-2.5-flash | temp=0.0
+2026-05-18T11:56:26.299517+0530 | DEBUG | agents.query_planner:query_planner_node:103 | [QueryPlanner] primary='Definition of Large Language Models (LLMs)' | variants=['What are Large Language Models and how do they work?', 'Explain the core concepts and characteristics of LLMs', 'Applications and significance of Large Language Models']
+2026-05-18T11:56:26.303049+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=0 | query='Definition of Large Language Models (LLMs)'
+2026-05-18T11:56:26.304050+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Definition of Large Language Models (LLMs)'
+2026-05-18T11:56:26.424489+0530 | DEBUG | retrieval.hybrid_retriever:vector_search:40 | Vector search: 5 results
+2026-05-18T11:56:50.213356+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): The specified vector index name does not exist. Make sure to check if you spelled it correctly
+2026-05-18T11:56:50.213356+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 5 vector + 0 graph → 2 merged
+2026-05-18T11:56:50.214553+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=5, graph=0, merged+deduped=2
+2026-05-18T11:56:50.216397+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 2 docs for query: 'Definition of Large Language Models (LLMs)'
+2026-05-18T11:56:50.216397+0530 | DEBUG | agents.context_optimizer:_deduplicate:59 | [ContextOptimizer] Dedup: 2 → 2 docs
+2026-05-18T11:57:26.374317+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 14.894642226s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '14s'}]}}
+2026-05-18T11:58:03.217667+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 38.035616222s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '38s'}]}}
+2026-05-18T11:58:03.217667+0530 | INFO | agents.context_optimizer:context_optimizer_node:121 | [ContextOptimizer] Optimized context: 1408 chars (from 1964 raw)
+2026-05-18T11:58:03.219799+0530 | INFO | agents.critic:critic_node:87 | [Critic] Evaluating context quality | iter=0
+2026-05-18T11:58:39.700913+0530 | ERROR | agents.critic:critic_node:116 | [Critic] LLM call failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 1.556893761s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '1s'}]}}
+2026-05-18T11:58:39.701926+0530 | INFO | agents.critic:critic_node:132 | [Critic] Scores → faithfulness=0.70 | relevance=0.70 | completeness=0.70 | overall=0.70
+2026-05-18T11:58:39.704933+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=0 | overall=0.70 | needs_web=False | has_context=True
+2026-05-18T11:58:39.706293+0530 | INFO | graph.supervisor:supervisor_router:112 | [Supervisor] Quality insufficient (0.70) → query_planner (iter 1)
+2026-05-18T11:58:39.708450+0530 | INFO | graph.supervisor:supervisor_node:132 | [Supervisor] Decision: query_planner
+2026-05-18T11:58:39.711347+0530 | INFO | graph.supervisor:supervisor_router:91 | [Supervisor] Routing | iter=1 | overall=0.70 | needs_web=False | has_context=True
+2026-05-18T11:58:39.712352+0530 | INFO | graph.supervisor:supervisor_router:112 | [Supervisor] Quality insufficient (0.70) → query_planner (iter 2)
+2026-05-18T11:58:39.713744+0530 | INFO | agents.query_planner:query_planner_node:72 | [QueryPlanner] iteration=1 query='Definition of Large Language Models (LLMs)'
+2026-05-18T11:59:17.115831+0530 | ERROR | agents.query_planner:query_planner_node:92 | [QueryPlanner] LLM call failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 24.182622011s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}
+2026-05-18T11:59:17.118828+0530 | INFO | agents.retriever_node:retriever_node:27 | [Retriever] Running hybrid retrieval | iter=1 | query='Definition of Large Language Models (LLMs)'
+2026-05-18T11:59:17.118828+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:118 | Hybrid retrieval: 'Definition of Large Language Models (LLMs)'
+2026-05-18T11:59:17.188314+0530 | DEBUG | retrieval.hybrid_retriever:vector_search:40 | Vector search: 5 results
+2026-05-18T11:59:38.305983+0530 | WARNING | retrieval.hybrid_retriever:graph_search:101 | Graph search skipped (Neo4j unavailable): The specified vector index name does not exist. Make sure to check if you spelled it correctly
+2026-05-18T11:59:38.305983+0530 | INFO | retrieval.hybrid_retriever:hybrid_retrieve:132 | Retrieval: 5 vector + 0 graph → 2 merged
+2026-05-18T11:59:38.305983+0530 | INFO | agents.retriever_node:retriever_node:40 | [Retriever] Results → vector=5, graph=0, merged+deduped=2
+2026-05-18T11:59:38.308984+0530 | INFO | agents.context_optimizer:context_optimizer_node:91 | [ContextOptimizer] Processing 2 docs for query: 'Definition of Large Language Models (LLMs)'
+2026-05-18T11:59:38.309986+0530 | DEBUG | agents.context_optimizer:_deduplicate:59 | [ContextOptimizer] Dedup: 2 → 2 docs
+2026-05-18T12:00:15.292506+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 25.962705399s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25s'}]}}
+2026-05-18T12:00:52.702841+0530 | WARNING | agents.context_optimizer:_compress_passage:76 | [ContextOptimizer] Compression failed: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 48.551356352s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '48s'}]}}
+2026-05-18T12:00:52.703859+0530 | INFO | agents.context_optimizer:context_optimizer_node:121 | [ContextOptimizer] Optimized context: 1408 chars (from 1964 raw)
+2026-05-18T12:00:52.703859+0530 | ERROR | graph.workflow:run_query:185 | Workflow error: cannot schedule new futures after shutdown

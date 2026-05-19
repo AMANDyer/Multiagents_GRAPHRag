@@ -1,0 +1,34 @@
+# Research on Adaptive Retrieval-Augmented Generation
+
+## Abstract
+This paper presents a novel approach to Retrieval-Augmented Generation (RAG) combining
+vector similarity search with knowledge graph traversal. Our hybrid system achieves
+state-of-the-art performance on knowledge-intensive tasks.
+
+## Methodology
+The system employs a multi-stage pipeline:
+1. Query Planning: Expanding queries into multiple semantic variants
+2. Hybrid Retrieval: Parallel vector and graph search with score-based reranking
+3. Adaptive Loops: Iterative refinement guided by LLM-as-Judge critique scores
+4. Synthesis: GPT-4o generates cited answers from compressed context
+
+## Key Findings
+- GraphRAG improves entity-level recall by 28% over pure vector search
+- Adaptive loops increase faithfulness scores from 0.65 to 0.87 on average
+- Context compression reduces token usage by 40% with minimal quality loss
+
+## Authors and Institutions
+The research was conducted at leading AI research labs including collaboration
+between Stanford AI Lab, MIT CSAIL, and industry partners.
+
+## Datasets
+Evaluation used HotpotQA, TriviaQA, and a custom enterprise knowledge corpus
+of 10,000 documents across legal, medical, and technical domains.
+
+## Limitations
+Primary limitations include computational cost of the adaptive loop (3-4x naive RAG)
+and dependency on high-quality entity extraction for graph construction.
+
+## Conclusion
+Agentic GraphRAG represents a significant advancement over static RAG systems,
+offering better accuracy, traceability, and robustness for enterprise applications.
